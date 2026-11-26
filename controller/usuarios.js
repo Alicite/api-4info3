@@ -68,7 +68,13 @@ export const attUsuario = async (req, res) => {
         }
         
         for (let [chave, valor] of Object.entries(usuario)){
-            if (valor == ''){
+            if ((chave === 'email' || chave === 'senha') && valor === '') {
+                return res.status(400).json('Não é possível remover o email ou a senha do usuário!');
+            } else if (chave === 'senha') {
+                const salt = await bcrypt.genSalt();
+                const senhaCrypt = await bcrypt.hash(valor, salt)
+                usuarioExistente[chave] = senhaCrypt;
+            } else if (valor == ''){
                 delete usuarioExistente[chave];
             } else {
                 usuarioExistente[chave] = valor;
