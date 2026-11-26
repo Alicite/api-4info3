@@ -32,7 +32,7 @@ export const loginUsuario = async (req, res) => {
             { expiresIn: '1h' }
         )
     
-        res.status(200).json({ token, mensagem: "Login efetuado com sucesso!"})
+        res.status(200).json({ token, admin: usuario.admin, mensagem: "Login efetuado com sucesso!"})
     } catch (e) {
         res.status(500).json("Erro interno! Tente novamente em alguns instantes!")
     }
